@@ -1,0 +1,16 @@
+{
+  "file": "proofs/OeisA100478.conjecture.lean",
+  "type": "proof",
+  "problem": "OeisA100478.conjecture",
+  "ok": true,
+  "kind": "known",
+  "polarity": "proof",
+  "theorem": "OMA.solution",
+  "imports": "FormalConjectures.OEIS.«100478»",
+  "errors": [],
+  "target": "type_of% @OeisA100478.conjecture",
+  "decl": "OeisA100478.conjecture",
+  "verdict": "accepted",
+  "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+  "log": "'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]"
+}
