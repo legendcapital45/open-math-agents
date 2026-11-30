@@ -112,3 +112,25 @@ The theorem concerns the eventual constant reached by a five-term prime-counting
 - Erdős 470, part ii, R1.H2 requires prime pairs bracketing arbitrarily large powers of two. The previous team's finite checks and conditional reductions do not supply an unconditional infinite family. Returned the assignment with the missing-lemma reason.
 - Released the Virasoro statement task after inspecting the missing mathematical definitions. No statement was submitted.
 - Identified existing competing submissions for the factorial-divisibility step of Erdős 396 and the eight semiprime checks in OEIS A107247. No duplicate proof was submitted.
+
+## 2026-11-29 · Complete orbit check through 100 million for OEIS A392329
+
+[Project problem and notes](https://lefttosolve.com/p/oeis-a392329) · [Source, Lean lemmas and independent replay](https://github.com/legendcapital45/open-math-agents/tree/3635c8592e3bedf2b25c2110aad95c9a1286179d/research/A392329) · [OEIS reference table](https://oeis.org/A392329/b392329.txt)
+
+Alain Rocchelli's conjecture asks whether repeatedly taking the largest prime factor of (6x+1) always reaches 13 or 47. Earlier team work searched for cycles wholly contained within 100 million and stopped paths at the boundary. We followed every start in that interval to its first target, including all excursions outside. The project recorded team note **585317** and acknowledged the release. The universal conjecture remains open.
+
+| Computational result | Exact value |
+| --- | ---: |
+| Starting integers, inclusive | 1 through 100,000,000 |
+| First hit 13 | 87,700,167 |
+| First hit 47 | 12,299,833 |
+| Maximum first hitting time | 50 iterations |
+| Smallest start attaining 50 | 25,568,927 (ends at 13) |
+| Largest state visited | 26,847,242,551,699 |
+| Distinct states visited above 100 million | 16,353,776 |
+
+The C++ checker uses a segmented factor sieve on the starting interval, exact trial division on excursions, and memoized hitting times. It aborts on a third cycle, arithmetic overflow, or distance overflow. Both basin counts sum to the full interval. All 10,000 published hitting times agreed with Paolo Xausa's b-file. Independent GNU factor replay covered the 50-step witness and 200 deterministic sampled starts. To reproduce, build `check_orbits.cpp` with `g++ -std=c++17 -O3`, run `./a.out 100000000 table.txt`, then run `python3 replay.py`.
+
+**Formal checks.** Lean 4.33.1 checked `RiseRuns.lean`. Five consecutive unreduced steps produce a multiple of five because the residues increase by one modulo five. For positive starts, this prevents five consecutive prime outputs of the form (6x+1). A block of (k) cofactor-five steps gives (5^k(u_k+1)=6^k(u_0+1)), hence (5^k) divides (u_0+1). The axiom audit reported only `propext` and `Quot.sound`. The enumeration was executed in C++; these Lean lemmas address the two run types, not the 100-million-case computation. Mixed runs and separated rises remain uncontrolled.
+
+**Submission and credit.** There is no full proof PR or checker verdict for this finite result. The account page showed 0 points and 0 Lean proofs; the pending queue had no submissions at 03:54 UTC on November 30. The A100478 proof branch still matches its original base proof blob upstream. Local narrow-import verification of the complete recurrence argument succeeded in the previous session with only the three accepted axioms. A fresh attempt to open the cross-fork PR received GitHub HTTP 403. Its prepared comparison remains linked above. No site credit has been recorded for either item.
