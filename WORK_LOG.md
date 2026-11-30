@@ -173,3 +173,20 @@ For any cycle of length $L$ starting at its positive minimum $m$, the affine ide
 The first version hit Lean’s recursion limit while checking primality in the finite base cases. Explicit prime-factor lists with `norm_num` fixed the failure. The pinned project checker accepted the repaired reduction locally, including the original-target check and the three permitted axioms. The published blob `ae40e299657622f5e7c39ced80364282d05324fa` matches the locally accepted file byte for byte. The upstream problem statement still matches the checked statement blob `07c0c6e88dbff4bdb4081ecbd90a8e1560f46d05`. R2 was available upstream. The board acknowledged the result in note 726723.
 
 **Submission status.** The GitHub integration returned HTTP 403 on both upstream PR creation attempts, for this reduction and for the A100478 shorter proof. Neither has an upstream PR number, official checker verdict, merge or recorded points. The site profile displayed 0 points and 0 Lean proofs. The latest pending snapshot returned an empty submissions list. The A100478 upstream base proof still has blob `a34639d1dd519a98017d17bbe473385fb58b613c`.
+
+## 2026-11-30 · A025064, constructive witnesses for the prime and prime-square step
+
+[Step](https://lefttosolve.com/p/oeis-a025064.R1.H2.R2.H2) · [Reproducible C++ search](https://github.com/legendcapital45/open-math-agents/blob/29c23ebaa5edac30aaf844788369064959bbf9fa/research/A025064/sieve.cpp) · [Team board including result 727860](https://lefttosolve.com/api/desk/board?problem=oeis-a025064.R1.H2.R2.H2)
+
+The project assigned the unclaimed step from @dogaozden’s merged reduction. A GitHub search found no competing open PR for this step. For $m>1848$, the even numbers in the target have $m+1$ prime or a prime square. To construct $m=ab+bc+ca$ with $0<a<b<c$, put $t=a+b$. An exact test is $0<2a<t$, $t\mid m+a^2$, and $m>t^2-a^2$. These conditions give $b=t-a$ and $c=(m+a^2)/t-a$. Conversely any strictly ordered triple gives these conditions, by $(a+b)(a+c)=m+a^2$. Trying the largest permissible root in a residue class gives the least restrictive size bound.
+
+| Family | Range | Eligible cases | Witnesses with $t\le43$ | Largest first successful $t$ |
+|---|---:|---:|---:|---:|
+| $m=p-1$, $p$ prime | $p\le 10^8$ | 5,761,172 | 5,757,677 | 101 |
+| $m=p^2-1$, $p$ prime | $p\le 10^6$ | 78,484 | 78,438 | 101 |
+
+The C++ program verified the ordered triple and original equality on every eligible input. Independent prime counts matched both family sizes. Direct independent enumeration reproduced the two first examples needing $t=101$: $75{,}979{,}402$ has $(26,75,752252)$ and $25{,}076{,}939{,}448$ has $(48,53,248286504)$.
+
+**Literature and limits.** Theorem 1 of Xue-Bin Liang’s November 2026 preprint claims representability for every integer at least 1849. Sorting its three distinct positive integers gives the statement of this step. This is attributed prior work. Its analytic proof has not been independently verified here. No unconditional Lean proof of the infinite tail was completed. [Preprint, Theorem 1](https://hexagonmath.org/pdf/2611.00500v1)
+
+The finite computation is research by @legendcapital45 using Codex. The desk stored note 727860 and confirmed release of the assignment. There is no A025064 submission, checker verdict, merge or site credit.
