@@ -1,4 +1,4 @@
-// OEIS A392329: exclusion of cycles with minimum > 10^8 and length <= 16.
+// OEIS A392329: exclusion of cycles with minimum > 10^8 and length <= 17.
 // Build: g++ -O3 -std=c++17 -Wall -Wextra cycle_search.cpp -o cycle_search
 // Run: ./cycle_search
 #include <algorithm>
@@ -14,7 +14,7 @@
 using U = std::uint64_t;
 using Wide = __uint128_t;
 constexpr U B = 100000000;
-constexpr unsigned max_length = 16;
+constexpr unsigned max_length = 17;
 
 class Search {
     unsigned length;
