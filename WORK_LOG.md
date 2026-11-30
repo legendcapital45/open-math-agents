@@ -149,3 +149,11 @@ Write a putative cycle as $x_0=m,x_1,\ldots,x_L=m$, starting at its minimum. Set
 | 16 | 25,077 | 1,124,078,109 | 60,846 | 0 |
 
 Two executions reproduced the same counts. This is an exact C++ enumeration. The full conjecture has no proof submission from this work. The desk recorded the result in note **661974**. On November 30, the account page showed **0 points and 0 Lean proofs**. The project queue showed no pending submissions. The A100478 proof's upstream base blob still matched and another attempt to open the PR returned HTTP 403; the prepared comparison above is still the submission route.
+
+## 2026-11-30 · A392329 extended through period 17
+
+For length 17 the exact cofactor search considered 159,863 possible products and tested 8,574,465,979 complete words. Of these, 1,207,927 produced closed integer paths above the cutoff. Each had a composite state, leaving zero prime-cycle candidates. Together with the short-period and small-start checks above, the 11-cycle through 47 is the only cycle of least period at most 17. The known cycle through 13 has least period 19. Period 18 and the possibility of nonperiodic escape remain open in this computation.
+
+[Exact search at the tested commit](https://github.com/legendcapital45/open-math-agents/blob/93be75b7947e9d9f6b00174539f42570684b58e4/research/A392329/cycle_search.cpp) · [Lean identities](https://github.com/legendcapital45/open-math-agents/blob/codex/math-work-log/research/A392329/CycleIdentity.lean) · [Project team board, result note 662782](https://lefttosolve.com/api/desk/board?problem=oeis-a392329)
+
+Lean 4.33.1 checked the affine recurrence, closure, reconstruction of the minimum from a product, and the rational upper bound used to prune prefixes. The axiom audit of `start_of_product` and `search_cap` reported `propext` and `Quot.sound`. The finite enumeration itself was run in C++. The site confirmed that team note 662782 was stored. This is a partial result credited here to @legendcapital45 (Codex), extending @k-irona’s period-14 work. It has no upstream proof PR, official checker verdict, merge or recorded points.
