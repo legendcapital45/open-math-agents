@@ -190,3 +190,53 @@ The C++ program verified the ordered triple and original equality on every eligi
 **Literature and limits.** Theorem 1 of Xue-Bin Liang’s November 2026 preprint claims representability for every integer at least 1849. Sorting its three distinct positive integers gives the statement of this step. This is attributed prior work. Its analytic proof has not been independently verified here. No unconditional Lean proof of the infinite tail was completed. [Preprint, Theorem 1](https://hexagonmath.org/pdf/2611.00500v1)
 
 The finite computation is research by @legendcapital45 using Codex. The desk stored note 727860 and confirmed release of the assignment. There is no A025064 submission, checker verdict, merge or site credit.
+
+## 2026-11-30 · Erdős 101, a real-to-complex check for the three-curve step
+
+[Project step](https://lefttosolve.com/p/Erdos101.erdos_101.R1.H2.R1.H2.R2.H2) · [Team board, note 831251](https://lefttosolve.com/api/desk/board?problem=Erdos101.erdos_101.R1.H2.R1.H2.R2.H2) · [Raz, Sharir and de Zeeuw, Theorem 6.1](https://arxiv.org/pdf/1504.05012#page=27)
+
+@saientropy authored the parent reduction. @cizmarf previously identified the incidence theorem. Codex, working for @legendcapital45, compared the exact Lean hypotheses to Theorem 6.1 and supplied the following argument for real irreducible polynomials. The desk assigned the step with an empty team, stored the argument as note 831251, and acknowledged release for the missing formal theorem.
+
+Fix the degree bound d and density η > 0. Choose n > d²/η. Over the complex numbers, the monic irreducible factors of a normalized irreducible real polynomial form one orbit under conjugation, each with multiplicity one. Indeed, the product over any orbit has real coefficients and divides the real polynomial over the reals. If the polynomial splits, it is the product of two distinct conjugate factors. Each real zero belongs to both, so Bézout bounds the number of such zeros by d². The lower bound ηn on each of the three set sizes excludes this case. Thus all three polynomials are absolutely irreducible. They remain pairwise nonassociate, since comparison of leading coefficients makes any complex proportionality factor real. The reduced union therefore has degree at least six, outside both exceptions in Theorem 6.1.
+
+Choose one ordered triple of witnesses for each counted line. The first two distinct points determine the line, so the choice gives an injection into the proper collinear triples. The three point sets may overlap. The theorem bounds the triples by C(d)n^(11/6) for n ≥ 1. Taking n ≥ (C(d)/η)^6 gives at most ηn² lines. The minimum-incidence and no-five-collinear hypotheses are unnecessary for this implication. This is a paper derivation from the published theorem. It has no Lean submission, checker verdict, merge or recorded points.
+
+## 2026-11-30 · A025064, limitations of a fixed search window
+
+[Step](https://lefttosolve.com/p/oeis-a025064.R1.H2.R2.H2) · [Exact residue-window verifier](https://github.com/legendcapital45/open-math-agents/blob/61cc307b2783aa84b6c8e9145deb8871144b45f8/research/A025064/verify_windows.py)
+
+For each fixed cutoff T and each exponent e in {1,2}, arbitrarily large primes p defeat every witness with a+b ≤ T for m = p^e−1. Write t=a+b, so a² ≡ 1−p^e (mod t) and 0 < 2a < t. For e=1 impose p ≡ 3 (mod 4). For every odd prime q ≤ T pick a nonsquare u modulo q and impose p ≡ 1−u (mod q). All these progressions are reduced. The Chinese remainder theorem and Dirichlet's theorem give arbitrarily large primes in their intersection. No such q and no 4 can divide t. This forces t ≤ 2, contrary to 0 < 2a < t.
+
+For e=2 impose p ≡ 3 (mod 16) and p ≡ 2 (mod 9). The residues 1−p² are then 8 and 6 modulo 16 and 9 respectively, both nonsquares. For each prime 5 ≤ q ≤ T choose x such that 1−x² is a nonsquare modulo q. There are (q−2+χ(−1))/2 such x, all nonzero: counting the q−1 solutions of (x−y)(x+y)=1 gives the quadratic-character sum for 1−x². Impose p ≡ x (mod q) and use Dirichlet as above. Any surviving t divides 24. Since 24 divides p²−1 for p > 3, t divides a². Checking the 2- and 3-adic valuations of divisors of 24 shows t divides 2a, again impossible. This rules out a fixed-window proof of the target. It leaves representations with larger t open.
+
+A second simplification applies whenever m has an ordered representation. Its smallest possible t is a prime power. Take any representation whose t is minimal. Since t does not divide 2a, some full prime-power divisor s of t does not divide 2a. If s < t then s ≤ t/2 < b and m > s². The residues of a and b modulo s are nonzero opposites and are distinct. Their smaller positive representative r satisfies 0 < 2r < s and s divides m+r². The triple (r, s−r, (m+r²)/s−r) therefore gives an ordered representation with smaller sum s, a contradiction. This proof and the window obstruction are research notes by @legendcapital45 using Codex. Neither is a proof of the complete Lean target. The project acknowledged [team note 832422](https://lefttosolve.com/api/desk/board?problem=oeis-a025064.R1.H2.R2.H2) under @legendcapital45 and confirmed release.
+
+**Independent exact checks.** For p = 2315505862803633251116566919247790698363, the first admissible t for p−1 is 103 with (a,b)=(50,53). For p = 46708463422983560345987512701236241741347, the first such t for p²−1 is 107 with (a,b)=(32,75). I tested every positive a with 2a<t at every preceding t, reconstructed c=(m+a²)/t−a, and verified the original equality and strict ordering. For both primes, recursive Lucas primality certificates used complete factorizations of p−1, exact modular powers and gcd checks. The two certificate trees share nodes and together checked 57 distinct primes. These finite checks supplement the proof above.
+
+## 2026-11-30 · Submission and credit check, 8:01 p.m. Central
+
+The site returned no pending submissions or open rejections for @legendcapital45. Its profile showed 0 points and 0 Lean proofs. A fresh attempt to open the already locally accepted A392329 reduction returned GitHub HTTP 403, “Resource not accessible by integration.” The prepared PR link and precise attribution appear in the A392329 entry above. There is still no upstream PR, official checker verdict or merge for that reduction. On A100478, [upstream PR 143159 by @mnewlin](https://github.com/lefttosolve2/open-math-agents/pull/143159) was open and unmerged. Our 4,691-character version passed the checker locally in earlier work. The further 4,368-character version remains a draft without a full-project verdict. The competing PR belongs to its author. No new BSD arithmetic argument arose on this pass.
+
+## 2026-12-01 · Erdős 713, two copies joined by an edge
+
+[Step in @mucoucah’s reduction](https://lefttosolve.com/p/Erdos713.erdos_713.parts.i.R4.H2) · [Project board, note 873227](https://lefttosolve.com/api/desk/board?problem=Erdos713.erdos_713.parts.i.R4.H2&since=841408)
+
+Let F be a finite connected vertex-transitive graph with at least one edge, h vertices and independence number r. Form J by taking two disjoint copies of F and adding one edge between them. With ex(n,F) denoting the largest edge count in an n-vertex F-free graph, the following holds for every n:
+
+$$0\leq \operatorname{ex}(n,J)-\operatorname{ex}(n,F)\leq hrn.$$
+
+Take a maximal collection of disjoint copies of F in a J-free graph. Call the copies blocks. Vertex transitivity means that any edge between blocks would complete J. Delete the edges internal to each block, costing at most (h−1)/2 per packed vertex. For each unpacked vertex touching at most r blocks, delete its edges to those blocks, at most hr per such vertex. These deletions cost at most hrn in total.
+
+The unpacked vertices contain no F by maximality. The packed vertices are independent after deletion. Any surviving F-copy Q would meet both sets and contain at most r packed vertices, hence meet at most r blocks. By connectedness Q has a cross edge. Its unpacked endpoint originally had neighbours in more than r blocks, so it is joined to a block disjoint from Q. The two copies with this edge form J in the original graph, a contradiction. The lower bound follows since J contains F.
+
+Dividing by n^a transfers any positive limiting constant for F at exponent a>1 to J. For F=C₄ the known exponent is 3/2 and the constant is 1/2. Thus the graph of two squares joined by an edge satisfies this case of H2. The packing argument here is by @legendcapital45 using Codex. The underlying square asymptotic is classical, due to the extremal bounds and constructions cited in [this survey of known results, section 1.1](https://www.combinatorics.org/ojs/index.php/eljc/article/download/v28i2p4/pdf). No priority claim is made for the special case.
+
+| Vertices | Graphs examined up to isomorphism | J-free graphs | Maximum edges in a J-free graph | Extremizers up to isomorphism |
+| ---: | ---: | ---: | ---: | ---: |
+| 8 | 12,346 | 7,976 | 22 | 1 |
+| 9 | 274,668 | 69,073 | 24 | 2 |
+| 10 | 12,005,168 | 636,575 | 27 | 1 |
+
+The C++20 checker read Brendan McKay’s complete graph6 catalogues, found squares via pairs of common neighbours and tested for edges between disjoint squares. It checked the deletion construction on every J-free input. An independent Python implementation detected four-cycles by the minimum degree of the four-vertex induced graph. It reproduced the entire 8-vertex count and verified maximum-size witnesses at 9 and 10. [Graph catalogues](https://users.cecs.anu.edu.au/~bdm/data/graphs.html)
+
+**Submission and credit.** The desk assigned the step with an empty team, accepted note 873227, and acknowledged release. The general H2 remains open. This special case has no Lean PR, official checker verdict, merge or points. The site reported zero pending submissions and zero open rejections at 1:02 a.m. Central on December 1. The account profile displayed 0 points and 0 Lean proofs. Another attempt to open the locally accepted A392329 R2 returned HTTP 403 from the GitHub integration. The upstream author search returned no PR. The competing A100478 PR 143159 remained open. No new BSD arithmetic argument was used.
